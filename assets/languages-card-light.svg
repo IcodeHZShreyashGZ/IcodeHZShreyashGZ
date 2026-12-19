@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="272" viewBox="0 0 460 272" role="img" aria-labelledby="langs-light-title langs-light-desc">
+  <title id="langs-light-title">Top Languages for IcodeHZShreyashGZ</title>
+  <desc id="langs-light-desc">Byte-weighted languages across public non-fork repos: Jupyter Notebook 52.8%, JavaScript 19.5%, Python 16.8%, TypeScript 9.3%, Java 1.1%, CSS 0.5%, HTML 0.1%</desc>
+  <defs>
+    <linearGradient id="langs-light-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6D28D9" />
+      <stop offset="100%" stop-color="#00A8CC" />
+    </linearGradient>
+    <clipPath id="langs-light-clip">
+      <rect x="1" y="1" width="458" height="270" rx="14" />
+    </clipPath>
+    <clipPath id="langs-light-track">
+      <rect x="22" y="62" width="416" height="16" rx="8" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#langs-light-clip)">
+    <rect x="0" y="0" width="460" height="272" fill="#F8FAFC" />
+    <rect x="0" y="0" width="460" height="3.5" fill="url(#langs-light-bar)" />
+
+    <circle cx="28" cy="33" r="4.5" fill="#6D28D9" />
+    <text x="41" y="37" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700">Top Languages</text>
+    <text x="438" y="36" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">BYTE-WEIGHTED · 7 REPOS</text>
+
+    <rect x="22" y="62" width="416" height="16" rx="8" fill="#E2E8F0" />
+    <g clip-path="url(#langs-light-track)">
+      <rect x="22.00" y="62" width="218.54" height="16" fill="#DA5B0B" /><rect x="240.54" y="62" width="81.02" height="16" fill="#f1e05a" /><rect x="321.56" y="62" width="69.85" height="16" fill="#3572A5" /><rect x="391.41" y="62" width="38.71" height="16" fill="#3178c6" /><rect x="430.12" y="62" width="4.40" height="16" fill="#b07219" /><rect x="434.52" y="62" width="1.98" height="16" fill="#663399" /><rect x="436.50" y="62" width="1.50" height="16" fill="#e34c26" />
+    </g>
+
+    <g transform="translate(22.0, 108.0)"><circle cx="6" cy="-4" r="5" fill="#DA5B0B" stroke="#94A3B8" stroke-width="0.6" /><text x="18" y="0" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">Jupyter Notebook</text><text x="199.0" y="0" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">52.8%</text><text x="18" y="13" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">900.8 KB</text></g><g transform="translate(239.0, 108.0)"><circle cx="6" cy="-4" r="5" fill="#f1e05a" stroke="#94A3B8" stroke-width="0.6" /><text x="18" y="0" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">JavaScript</text><text x="199.0" y="0" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">19.5%</text><text x="18" y="13" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">332.1 KB</text></g><g transform="translate(22.0, 142.0)"><circle cx="6" cy="-4" r="5" fill="#3572A5" stroke="#94A3B8" stroke-width="0.6" /><text x="18" y="0" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">Python</text><text x="199.0" y="0" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">16.8%</text><text x="18" y="13" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">286.3 KB</text></g><g transform="translate(239.0, 142.0)"><circle cx="6" cy="-4" r="5" fill="#3178c6" stroke="#94A3B8" stroke-width="0.6" /><text x="18" y="0" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">TypeScript</text><text x="199.0" y="0" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">9.3%</text><text x="18" y="13" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">158.6 KB</text></g><g transform="translate(22.0, 176.0)"><circle cx="6" cy="-4" r="5" fill="#b07219" stroke="#94A3B8" stroke-width="0.6" /><text x="18" y="0" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">Java</text><text x="199.0" y="0" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">1.1%</text><text x="18" y="13" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">18.0 KB</text></g><g transform="translate(239.0, 176.0)"><circle cx="6" cy="-4" r="5" fill="#663399" stroke="#94A3B8" stroke-width="0.6" /><text x="18" y="0" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">CSS</text><text x="199.0" y="0" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">0.5%</text><text x="18" y="13" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">8.1 KB</text></g><g transform="translate(22.0, 210.0)"><circle cx="6" cy="-4" r="5" fill="#e34c26" stroke="#94A3B8" stroke-width="0.6" /><text x="18" y="0" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">HTML</text><text x="199.0" y="0" text-anchor="end" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">0.1%</text><text x="18" y="13" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">995 B</text></g>
+
+    <text x="22" y="260" fill="#64748B" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">EXCLUDES FORKS &amp; PRIVATE REPOS  ·  SYNC 2026-12-19</text>
+  </g>
+
+  <rect x="1" y="1" width="458" height="270" rx="14" fill="none" stroke="#CBD5E1" stroke-width="1.2" />
+</svg>
