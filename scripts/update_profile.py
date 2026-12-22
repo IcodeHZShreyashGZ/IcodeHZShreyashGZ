@@ -264,6 +264,10 @@ def _format_bytes(num_bytes: int) -> str:
     return f"{num_bytes} B"
 
 
+class _GraphQLAuthError(RuntimeError):
+    """Raised when GitHub GraphQL rejects the bearer token with HTTP 401."""
+
+
 def _graphql_request(
     token: str,
     query: str,
@@ -286,9 +290,10 @@ def _graphql_request(
             body = resp.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(
-            f"GitHub GraphQL HTTP {exc.code}: {detail[:500]}"
-        ) from exc
+        message = f"GitHub GraphQL HTTP {exc.code}: {detail[:500]}"
+        if exc.code == 401:
+            raise _GraphQLAuthError(message) from exc
+        raise RuntimeError(message) from exc
     except urllib.error.URLError as exc:
         raise RuntimeError(f"Network error calling GitHub API: {exc.reason}") from exc
 
@@ -1122,8 +1127,9 @@ def update_readme(readme_path: Path, pr_block: str) -> bool:
 
 
 def main() -> int:
-    token = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token:
+    profile_token = os.environ.get("PROFILE_TOKEN", "").strip()
+    github_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not profile_token and not github_token:
         print(
             "Error: Set PROFILE_TOKEN (or GITHUB_TOKEN) before running this script.",
             file=sys.stderr,
@@ -1131,7 +1137,20 @@ def main() -> int:
         return 1
 
     username = os.environ.get("GITHUB_USERNAME", DEFAULT_USERNAME).strip() or DEFAULT_USERNAME
-    stats = fetch_profile_stats(token, username)
+    if profile_token:
+        try:
+            stats = fetch_profile_stats(profile_token, username)
+        except _GraphQLAuthError:
+            if not github_token or github_token == profile_token:
+                raise
+            print(
+                "::warning::PROFILE_TOKEN was rejected with HTTP 401; "
+                "falling back to GITHUB_TOKEN. Update or delete the PROFILE_TOKEN repository secret.",
+                flush=True,
+            )
+            stats = fetch_profile_stats(github_token, username)
+    else:
+        stats = fetch_profile_stats(github_token, username)
 
     changed_files: list[str] = []
     for theme_name in ("dark", "light"):
