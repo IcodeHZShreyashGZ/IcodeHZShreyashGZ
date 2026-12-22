@@ -70,7 +70,7 @@
 </p>
 
 <!-- PR_TABLE:START -->
-> **Live Snapshot (2026-12-22 UTC):** **0** merged (30d: `0` · 90d: `0`) · Acceptance rate: **`0.0%`** · **2** open · **4** closed (unmerged) · Scope: external public repos only (excludes `IcodeHZShreyashGZ/*`).
+> **Live Snapshot (2026-12-22 UTC):** **0** merged (30d: `0` · 90d: `0`) · Acceptance rate: **`0.0%`** · **3** open · **4** closed (unmerged) · Scope: external public repos only (excludes `IcodeHZShreyashGZ/*`).
 
 _No accepted (merged) external pull requests yet — this section updates automatically every 6 hours as PRs are merged._
 
@@ -78,12 +78,12 @@ _No accepted (merged) external pull requests yet — this section updates automa
 
 | Status | Repository | Pull Request | Diff | Date |
 | :---: | :--- | :--- | :---: | :---: |
+| `OPEN` | [0xPlaygrounds/rig](https://github.com/0xPlaygrounds/rig) | [#3855 fix(rig-tools): reject .. after ~ in confined Workspace::place](https://github.com/0xPlaygrounds/rig/pull/3855) | `+52 / -2` | 2026-12-22 |
 | `OPEN` | [Canner/WrenAI](https://github.com/Canner/WrenAI) | [#2935 fix(core): allow calculated columns with literal-only expressions (#2…](https://github.com/Canner/WrenAI/pull/2935) | `+9 / -0` | 2026-12-13 |
 | `OPEN` | [microsoft/markitdown](https://github.com/microsoft/markitdown) | [#3007 fix: CSV charset detection for Japanese encodings (EUC-JP, cp932, shi…](https://github.com/microsoft/markitdown/pull/3007) | `+443 / -18` | 2026-12-08 |
 | `CLOSED` | [0xPlaygrounds/rig](https://github.com/0xPlaygrounds/rig) | [#3713 fix(rig-bridge): preserve warm sessions across screenshot elision](https://github.com/0xPlaygrounds/rig/pull/3713) | `+310 / -9` | 2026-12-22 |
 | `CLOSED` | [repowise-dev/repowise](https://github.com/repowise-dev/repowise) | [#7461 fix: suppress keyless embedder truncation warning](https://github.com/repowise-dev/repowise/pull/7461) | `+29 / -12` | 2026-12-17 |
 | `CLOSED` | [dynamiq-ai/dynamiq](https://github.com/dynamiq-ai/dynamiq) | [#1226 fix(rag)!: retrieval and ingestion correctness across converters, splitters, embedd…](https://github.com/dynamiq-ai/dynamiq/pull/1226) | `+7070 / -987` | 2026-12-14 |
-| `CLOSED` | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | [#10102 fix: raise ValueError for add_node() without action (#10067)](https://github.com/langchain-ai/langgraph/pull/10102) | `+4 / -2` | 2026-12-10 |
 <!-- PR_TABLE:END -->
 
 ---
