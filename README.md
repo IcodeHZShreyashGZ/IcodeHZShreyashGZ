@@ -33,15 +33,15 @@
 ### Open Source
 
 <!-- PR_TABLE:START -->
-**1** merged · **6** open · **10** external repositories *(synced 2026-12-29 UTC)*
+**2** merged · **5** open · **10** external repositories *(synced 2026-12-29 UTC)*
 
 | Status | Repository | Pull Request | Diff |
 | :---: | :--- | :--- | :---: |
+| `MERGED` | [langfuse/langfuse](https://github.com/langfuse/langfuse) | [#23016 fix(shared): join scores_agg on trace_id and observation_id in events row s…](https://github.com/langfuse/langfuse/pull/23016) | `+21 / -18` |
 | `MERGED` | [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) | [#24717 test: make cleanup lease expiry redelivery test deterministic](https://github.com/PrefectHQ/prefect/pull/24717) | `+57 / -37` |
 | `OPEN` | [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) | [#24716 fix(deploy): use explicit UTF-8 encoding for deploy and project files](https://github.com/PrefectHQ/prefect/pull/24716) | `+301 / -21` |
 | `OPEN` | [chroma-core/chroma](https://github.com/chroma-core/chroma) | [#8156 \[BUG\](server): Unpack attach_function tuple and return created flag](https://github.com/chroma-core/chroma/pull/8156) | `+103 / -2` |
 | `OPEN` | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | [#24415 fix(web): destructure name in useUpdateKnowledge instead of reading window.…](https://github.com/infiniflow/ragflow/pull/24415) | `+110 / -0` |
-| `OPEN` | [langfuse/langfuse](https://github.com/langfuse/langfuse) | [#23016 fix(shared): join scores_agg on trace_id and observation_id in events row s…](https://github.com/langfuse/langfuse/pull/23016) | `+21 / -18` |
 | `OPEN` | [0xPlaygrounds/rig](https://github.com/0xPlaygrounds/rig) | [#3855 fix(rig-tools): reject .. after ~ in confined Workspace::place](https://github.com/0xPlaygrounds/rig/pull/3855) | `+52 / -2` |
 
 <details>
