@@ -1,31 +1,33 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-  <img alt="Shreyash Chandra — AI systems, text-to-SQL, and predictive ML" src="assets/hero-dark.svg" width="100%" />
+  <img alt="Shreyash Chandra — AI Systems, Text-to-SQL & Predictive ML" src="assets/hero-dark.svg" width="100%" />
 </picture>
 
 <p align="center">
-  <a href="https://shreyash-chandra-portfolio.vercel.app">Portfolio</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/shreyash-chandra-9ba45432a">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="mailto:hishreyashgiis@gmail.com">Email</a> &nbsp;·&nbsp;
-  <a href="https://github.com/IcodeHZShreyashGZ?tab=repositories">Repositories</a>
+  <a href="https://shreyash-chandra-portfolio.vercel.app"><strong>Portfolio</strong></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/shreyash-chandra-9ba45432a"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
+  <a href="mailto:hishreyashgiis@gmail.com"><strong>Email</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/IcodeHZShreyashGZ?tab=repositories"><strong>Repositories</strong></a>
 </p>
 
-Computer Science undergrad at **COEP Technological University** (`'28`, Pune). Previously a Data Analytics Intern at **Blue Energy Motors** *(May–Jul 2026)*, where I built a predictive fleet breakdown dashboard deployed across `1,000+` trucks. Focused on execution-guided Text-to-SQL, applied ML systems, and open-source infrastructure.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.svg" />
+  <img alt="Featured engineering systems: Assay, Sanjeevani AI, Predictive Fleet Management, and AI Email Assistant" src="assets/projects-dark.svg" width="100%" />
+</picture>
 
-### Selected Work
-
-- **[Assay](https://github.com/IcodeHZShreyashGZ/Assay)** — Execution-guided Text-to-SQL agent pairing schema RAG with LangGraph self-repair and QLoRA (`54.8%` EX on a 250-query BIRD dev slice via `Qwen2.5-Coder-7B`; `50/50` AST safety guard). `Python · LangGraph · QLoRA · PostgreSQL`
-- **[Sanjeevani AI](https://github.com/IcodeHZShreyashGZ/Sanjeevani-Multilingual-AI-platform-for-Infrastructure-Gaps)** — District healthcare forecasting engine predicting medical stock-outs 48h ahead, paired with surplus redistribution and an EN/HI/MR Telegram bot. `FastAPI · React · BigQuery · Gemini`
-- **[Predictive Fleet Management](https://github.com/IcodeHZShreyashGZ/Predictive_Fleet_Management)** — 30-day breakdown return risk classifier trained on fragmented workshop and telematics logs across `1,000+` commercial vehicles. `Scikit-Learn · Flask · React`
-- **[AI Email Assistant](https://github.com/IcodeHZShreyashGZ/AI-Email-Assistant)** ([Live](https://ai-email-assistant-git-main-hishreyashgiis-4432s-projects.vercel.app/)) — Inbox triage and urgency scorer (`1–5`) backed by TF-IDF intent routing and Random Forest inference. `Next.js · FastAPI · Scikit-Learn`
-
-### Activity
+<p align="center">
+  <a href="https://github.com/IcodeHZShreyashGZ/Assay">01 · Assay</a> &nbsp;·&nbsp;
+  <a href="https://github.com/IcodeHZShreyashGZ/Sanjeevani-Multilingual-AI-platform-for-Infrastructure-Gaps">02 · Sanjeevani AI</a> &nbsp;·&nbsp;
+  <a href="https://github.com/IcodeHZShreyashGZ/Predictive_Fleet_Management">03 · Predictive Fleet</a> &nbsp;·&nbsp;
+  <a href="https://github.com/IcodeHZShreyashGZ/AI-Email-Assistant">04 · AI Email Assistant</a> (<a href="https://ai-email-assistant-git-main-hishreyashgiis-4432s-projects.vercel.app/">Live</a>)
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg" />
-  <img alt="Live GitHub activity and 30-day contribution rhythm" src="assets/activity-dark.svg" width="100%" />
+  <img alt="Live GitHub activity, 30-day contribution rhythm, and upstream open-source contributions" src="assets/activity-dark.svg" width="100%" />
 </picture>
 
 ### Open Source
@@ -57,7 +59,8 @@ Computer Science undergrad at **COEP Technological University** (`'28`, Pune). P
 </details>
 <!-- PR_TABLE:END -->
 
-### Stack & Credentials
+### Experience & Stack
 
+- **Data Analytics Intern — Blue Energy Motors** *(May–Jul 2026)*: Built the Predictive Fleet Breakdown Dashboard adopted across `1,000+` commercial trucks.
+- **B.Tech CSE '28 — COEP Technological University**, Pune · **NVIDIA DLI**: *LLM Applications with Prompt Engineering*, *Deep Learning Basics*, *End-to-End Data Science*.
 - **Stack:** `Python` · `TypeScript` · `SQL` · `Rust` · `LangGraph` · `PyTorch` · `FastAPI` · `Next.js` · `PostgreSQL` · `BigQuery` · `Docker`
-- **Credentials:** NVIDIA DLI — *LLM Applications with Prompt Engineering*, *Deep Learning Basics*, *End-to-End Data Science*

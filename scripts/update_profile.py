@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate minimalist adaptive GitHub profile SVGs and update README PR index.
+"""Generate animated adaptive GitHub profile SVGs and update README PR index.
 
 Queries the GitHub GraphQL API using PROFILE_TOKEN (falling back to
 GITHUB_TOKEN), strictly scoped to public repositories and external open-source
@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -40,29 +41,48 @@ FONT_MONO = (
 
 DISPLAY_NAME = "Shreyash Chandra"
 HERO_EYEBROW = "COEP TECH '28 · PUNE, INDIA"
-HERO_ROLE = "AI systems, text-to-SQL, and predictive ML"
-HERO_STATUS = "Blue Energy Motors '26 · Open to SWE & ML internships"
+HERO_ROLE = "AI Systems, Text-to-SQL & Predictive ML"
+HERO_SUBTITLE = (
+    "Execution-guided LLM pipelines, fleet telematics ML, and open-source fixes."
+)
+HERO_STATUS = "OPEN TO SWE & ML INTERNSHIPS"
 
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
         "bg": "#0D1117",
+        "surface": "#161B22",
+        "surface_alt": "#1C2331",
         "text": "#E6EDF3",
         "muted": "#8B949E",
         "subtle": "#30363D",
         "border": "#21262D",
-        "track": "#161B22",
-        "accent": "#58A6FF",
+        "track": "#1E242E",
+        "accent": "#38BDF8",
+        "secondary": "#A78BFA",
         "live": "#3FB950",
+        "amber": "#F59E0B",
+        "pill_live_bg": "#11281B",
+        "pill_open_bg": "#0E2438",
+        "pill_closed_bg": "#1C2128",
+        "glow": "0.14",
     },
     "light": {
         "bg": "#FFFFFF",
+        "surface": "#F6F8FA",
+        "surface_alt": "#EEF2F6",
         "text": "#1F2328",
         "muted": "#656D76",
         "subtle": "#D0D7DE",
         "border": "#E5E7EB",
-        "track": "#F3F4F6",
+        "track": "#EAEFF5",
         "accent": "#0969DA",
+        "secondary": "#8250DF",
         "live": "#1A7F37",
+        "amber": "#9A6700",
+        "pill_live_bg": "#DAFBE1",
+        "pill_open_bg": "#DDF4FF",
+        "pill_closed_bg": "#F3F4F6",
+        "glow": "0.08",
     },
 }
 
@@ -233,7 +253,7 @@ def _graphql_request(
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/vnd.github+json",
-            "User-Agent": "profile-readme-updater/3.0",
+            "User-Agent": "profile-readme-updater/4.0",
         },
     )
     try:
@@ -411,70 +431,344 @@ def fetch_profile_stats(token: str, username: str) -> ProfileStats:
     )
 
 
-def render_hero_svg(theme_name: str) -> str:
+def render_hero_svg(stats: ProfileStats, theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 900, 154
+    w, h = 900, 210
     pid = f"hero-{theme_name}"
-    wave_primary = "M 568 77 C 618 112, 668 42, 717 77 C 766 112, 816 42, 866 77"
-    wave_secondary = "M 568 77 C 618 42, 668 112, 717 77 C 766 42, 816 112, 866 77"
+
+    grid_lines: list[str] = []
+    for gx in range(520, w, 28):
+        grid_lines.append(
+            f'<line x1="{gx}" y1="0" x2="{gx}" y2="{h}" stroke="{t["border"]}" stroke-width="0.75" opacity="0.55" />'
+        )
+    for gy in range(28, h, 28):
+        grid_lines.append(
+            f'<line x1="520" y1="{gy}" x2="{w}" y2="{gy}" stroke="{t["border"]}" stroke-width="0.75" opacity="0.55" />'
+        )
+
+    nodes = [
+        ("01 · SCHEMA RAG", "Hybrid table & cell retrieval", t["accent"], 28, "0s"),
+        ("02 · AGENT REPAIR", "LangGraph execution loop", t["secondary"], 84, "1.3s"),
+        ("03 · AST GUARD", "50/50 adversarial safety", t["live"], 140, "2.6s"),
+    ]
+    node_markup: list[str] = []
+    for title, sub, color, ny, delay in nodes:
+        node_markup.append(
+            f'<g transform="translate(566, {ny})">'
+            f'<rect x="0" y="0" width="276" height="42" rx="9" fill="{t["surface"]}" stroke="{t["subtle"]}" stroke-width="1" />'
+            f'<circle cx="18" cy="21" r="4" fill="none" stroke="{color}" stroke-width="1.2">'
+            f'<animate attributeName="r" values="4;10;10" keyTimes="0;0.55;1" begin="{delay}" dur="3.9s" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="0.75;0;0" keyTimes="0;0.55;1" begin="{delay}" dur="3.9s" repeatCount="indefinite" />'
+            f"</circle>"
+            f'<circle cx="18" cy="21" r="3.5" fill="{color}" />'
+            f'<text x="32" y="17.5" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.5">{_sanitize_xml(title)}</text>'
+            f'<text x="32" y="32" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="10.5">{_sanitize_xml(sub)}</text>'
+            f"</g>"
+        )
+
+    spine_path = "M 544 49 L 544 161"
+    loop_path = "M 842 105 C 874 105, 874 49, 842 49"
+
+    chips = [
+        ("1,000+", "Blue Energy · prod", t["live"]),
+        ("54.8% EX", "BIRD Text-to-SQL", t["accent"]),
+        (f"{stats.external_repos_total} repos", "upstream OSS", t["secondary"]),
+    ]
+    chip_markup: list[str] = []
+    cx = 36
+    for idx, (val, lbl, col) in enumerate(chips):
+        cw = 144 if idx < 2 else 148
+        chip_markup.append(
+            f'<g transform="translate({cx}, 152)" class="chip-in" style="animation-delay: {0.15 + idx * 0.08:.2f}s">'
+            f'<rect x="0" y="0" width="{cw}" height="34" rx="8" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1" />'
+            f'<rect x="0" y="7" width="2.5" height="20" rx="1.25" fill="{col}" />'
+            f'<text x="11" y="15" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{_sanitize_xml(val)}</text>'
+            f'<text x="11" y="27.5" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="9.5">{_sanitize_xml(lbl)}</text>'
+            f"</g>"
+        )
+        cx += cw + 10
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="{pid}-title {pid}-desc">
-  <title id="{pid}-title">{_sanitize_xml(DISPLAY_NAME)}</title>
-  <desc id="{pid}-desc">{_sanitize_xml(HERO_ROLE)}</desc>
+  <title id="{pid}-title">{_sanitize_xml(DISPLAY_NAME)} — {_sanitize_xml(HERO_ROLE)}</title>
+  <desc id="{pid}-desc">{_sanitize_xml(HERO_SUBTITLE)}</desc>
   <style>
-    @keyframes fadeSlide {{
-      from {{ opacity: 0; transform: translateY(5px); }}
+    @keyframes fadeUp {{
+      from {{ opacity: 0; transform: translateY(6px); }}
       to {{ opacity: 1; transform: translateY(0); }}
     }}
-    @keyframes drawWave {{
-      from {{ stroke-dashoffset: 380; }}
+    @keyframes dashFlow {{
+      to {{ stroke-dashoffset: -24; }}
+    }}
+    .hero-in {{ animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .chip-in {{ animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .flow-line {{ stroke-dasharray: 4 4; animation: dashFlow 1.4s linear infinite; }}
+    @media (prefers-reduced-motion: reduce) {{
+      .hero-in, .chip-in, .flow-line {{ animation: none; opacity: 1; transform: none; }}
+    }}
+  </style>
+  <defs>
+    <radialGradient id="{pid}-glow-a" cx="10%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["glow"]}" />
+      <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="{pid}-glow-b" cx="92%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="{t["secondary"]}" stop-opacity="{t["glow"]}" />
+      <stop offset="100%" stop-color="{t["secondary"]}" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="{pid}-clip">
+      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#{pid}-clip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t["bg"]}" />
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{pid}-glow-a)" />
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{pid}-glow-b)" />
+    <g>{"".join(grid_lines)}</g>
+
+    <g class="hero-in">
+      <text x="36" y="34" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.1">{_sanitize_xml(HERO_EYEBROW)}</text>
+
+      <rect x="306" y="20" width="194" height="20" rx="10" fill="{t["pill_live_bg"]}" stroke="{t["live"]}" stroke-width="0.8" />
+      <circle cx="319" cy="30" r="3" fill="none" stroke="{t["live"]}" stroke-width="1">
+        <animate attributeName="r" values="3;7;7" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.75;0;0" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="319" cy="30" r="2.8" fill="{t["live"]}" />
+      <text x="328" y="33.5" fill="{t["live"]}" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.3">{_sanitize_xml(HERO_STATUS)}</text>
+
+      <text x="36" y="76" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="34" font-weight="800" letter-spacing="-0.8">{_sanitize_xml(DISPLAY_NAME)}</text>
+      <text x="36" y="105" fill="{t["accent"]}" font-family="{FONT_SANS}" font-size="15.5" font-weight="600">{_sanitize_xml(HERO_ROLE)}</text>
+      <text x="36" y="128" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="12.5">{_sanitize_xml(HERO_SUBTITLE)}</text>
+    </g>
+
+    {"".join(chip_markup)}
+
+    <!-- Right Execution Pipeline -->
+    <line x1="544" y1="49" x2="566" y2="49" stroke="{t["subtle"]}" stroke-width="1.2" />
+    <line x1="544" y1="105" x2="566" y2="105" stroke="{t["subtle"]}" stroke-width="1.2" />
+    <line x1="544" y1="161" x2="566" y2="161" stroke="{t["subtle"]}" stroke-width="1.2" />
+    <path d="{spine_path}" fill="none" stroke="{t["accent"]}" stroke-width="1.5" class="flow-line" />
+    <path d="{loop_path}" fill="none" stroke="{t["secondary"]}" stroke-width="1.4" class="flow-line" />
+
+    {"".join(node_markup)}
+
+    <circle r="6" fill="{t["accent"]}" opacity="0.22">
+      <animateMotion dur="3.9s" repeatCount="indefinite" path="{spine_path}" />
+    </circle>
+    <circle r="2.8" fill="{t["accent"]}">
+      <animateMotion dur="3.9s" repeatCount="indefinite" path="{spine_path}" />
+    </circle>
+
+    <circle r="5.5" fill="{t["secondary"]}" opacity="0.22">
+      <animateMotion dur="2.6s" repeatCount="indefinite" path="{loop_path}" />
+    </circle>
+    <circle r="2.5" fill="{t["secondary"]}">
+      <animateMotion dur="2.6s" repeatCount="indefinite" path="{loop_path}" />
+    </circle>
+  </g>
+
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1" />
+</svg>
+'''
+
+
+def _widget_assay(t: dict[str, str]) -> str:
+    return (
+        f'<rect x="0" y="0" width="132" height="88" rx="8" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />'
+        f'<text x="10" y="16" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">BIRD EX SCORE</text>'
+        f'<text x="122" y="16" text-anchor="end" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="9" font-weight="700">54.8%</text>'
+        f'<rect x="10" y="23" width="112" height="6" rx="3" fill="{t["track"]}" />'
+        f'<rect x="10" y="23" width="0" height="6" rx="3" fill="{t["accent"]}">'
+        f'<animate attributeName="width" from="0" to="61.4" dur="1s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1" />'
+        f"</rect>"
+        f'<text x="10" y="47" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">AST SAFETY</text>'
+        f'<text x="122" y="47" text-anchor="end" fill="{t["live"]}" font-family="{FONT_MONO}" font-size="9" font-weight="700">50/50</text>'
+        f'<rect x="10" y="54" width="112" height="6" rx="3" fill="{t["track"]}" />'
+        f'<rect x="10" y="54" width="0" height="6" rx="3" fill="{t["live"]}">'
+        f'<animate attributeName="width" from="0" to="112" begin="0.18s" dur="1s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1" />'
+        f"</rect>"
+        f'<circle cx="15" cy="74" r="3" fill="{t["live"]}">'
+        f'<animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />'
+        f"</circle>"
+        f'<text x="23" y="77" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5">REPAIR LOOP ACTIVE</text>'
+    )
+
+
+def _widget_sanjeevani(t: dict[str, str]) -> str:
+    curve = "M 10 62 C 28 58, 42 42, 60 44 C 76 46, 86 24, 102 22 C 110 21, 117 26, 122 30"
+    return (
+        f'<rect x="0" y="0" width="132" height="88" rx="8" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />'
+        f'<text x="10" y="16" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">48H FORECAST</text>'
+        f'<line x1="10" y1="36" x2="122" y2="36" stroke="{t["amber"]}" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />'
+        f'<path d="{curve}" fill="none" stroke="{t["live"]}" stroke-width="2" stroke-linecap="round" class="draw-curve" />'
+        f'<circle cx="102" cy="22" r="3.5" fill="none" stroke="{t["live"]}" stroke-width="1.2">'
+        f'<animate attributeName="r" values="3.5;9;9" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite" />'
+        f'<animate attributeName="opacity" values="0.8;0;0" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite" />'
+        f"</circle>"
+        f'<circle cx="102" cy="22" r="3" fill="{t["live"]}" />'
+        f'<text x="10" y="79" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5">EN · HI · MR BOT</text>'
+    )
+
+
+def _widget_fleet(t: dict[str, str]) -> str:
+    ecg = (
+        "M 10 50 L 32 50 L 40 38 L 48 64 L 56 26 L 64 58 L 72 50 "
+        "L 92 50 L 100 40 L 108 58 L 114 50 L 122 50"
+    )
+    return (
+        f'<rect x="0" y="0" width="132" height="88" rx="8" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />'
+        f'<text x="10" y="16" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">TELEMETRY</text>'
+        f'<text x="122" y="16" text-anchor="end" fill="{t["secondary"]}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">1,000+</text>'
+        f'<line x1="10" y1="50" x2="122" y2="50" stroke="{t["border"]}" stroke-width="1" />'
+        f'<path d="{ecg}" fill="none" stroke="{t["secondary"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ecg-trace" />'
+        f'<circle r="2.8" fill="{t["secondary"]}">'
+        f'<animateMotion dur="2.8s" repeatCount="indefinite" path="{ecg}" />'
+        f"</circle>"
+        f'<text x="10" y="79" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5">30D RISK MODEL</text>'
+    )
+
+
+def _widget_email(t: dict[str, str]) -> str:
+    heights = [(14, 24), (22, 34), (30, 18), (38, 42), (24, 36)]
+    bars: list[str] = []
+    for idx, (h1, h2) in enumerate(heights):
+        bx = 16 + idx * 21
+        col = t["amber"] if idx >= 3 else t["accent"]
+        y1 = 64 - h1
+        y2 = 64 - h2
+        dur = 1.6 + idx * 0.25
+        bars.append(
+            f'<rect x="{bx}" y="{y1}" width="12" height="{h1}" rx="2.5" fill="{col}" opacity="0.9">'
+            f'<animate attributeName="height" values="{h1};{h2};{h1}" dur="{dur:.2f}s" repeatCount="indefinite" />'
+            f'<animate attributeName="y" values="{y1};{y2};{y1}" dur="{dur:.2f}s" repeatCount="indefinite" />'
+            f"</rect>"
+        )
+    return (
+        f'<rect x="0" y="0" width="132" height="88" rx="8" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />'
+        f'<text x="10" y="16" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">TRIAGE SCORE</text>'
+        f'<text x="122" y="16" text-anchor="end" fill="{t["amber"]}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">1–5</text>'
+        f"{''.join(bars)}"
+        f'<text x="10" y="79" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5">TF-IDF · RF API</text>'
+    )
+
+
+def render_projects_svg(theme_name: str) -> str:
+    t = THEMES[theme_name]
+    w, h = 900, 312
+    pid = f"projects-{theme_name}"
+
+    cards = [
+        (
+            "01",
+            "Assay",
+            "Execution-guided Text-to-SQL agent",
+            "with schema RAG & LangGraph repair",
+            "54.8% EX · 50/50 AST Guard",
+            "Python · LangGraph · QLoRA",
+            t["accent"],
+            _widget_assay(t),
+        ),
+        (
+            "02",
+            "Sanjeevani AI",
+            "District healthcare forecasting &",
+            "surplus routing + EN/HI/MR bot",
+            "48h Stock-Out Prediction",
+            "FastAPI · React · BigQuery",
+            t["live"],
+            _widget_sanjeevani(t),
+        ),
+        (
+            "03",
+            "Predictive Fleet",
+            "Telematics & workshop analytics",
+            "for 30-day breakdown risk scoring",
+            "1,000+ Trucks · Blue Energy",
+            "Scikit-Learn · Flask · React",
+            t["secondary"],
+            _widget_fleet(t),
+        ),
+        (
+            "04",
+            "AI Email Assistant",
+            "Inbox triage & urgency scorer",
+            "via TF-IDF + Random Forest API",
+            "Urgency 1–5 · Live on Vercel",
+            "Next.js · FastAPI · Scikit-Learn",
+            t["amber"],
+            _widget_email(t),
+        ),
+    ]
+
+    pad_x = 20
+    gap_x = 16
+    card_w = (w - 2 * pad_x - gap_x) // 2
+    card_h = 120
+    gap_y = 14
+    start_y = 42
+
+    card_markup: list[str] = []
+    for idx, (num, title, line1, line2, metric, stack, accent_col, widget) in enumerate(
+        cards
+    ):
+        col = idx % 2
+        row = idx // 2
+        cx = pad_x + col * (card_w + gap_x)
+        cy = start_y + row * (card_h + gap_y)
+        delay = idx * 0.08
+        card_markup.append(
+            f'<g transform="translate({cx}, {cy})" class="card-in" style="animation-delay: {delay:.2f}s">'
+            f'<rect x="0" y="0" width="{card_w}" height="{card_h}" rx="11" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1" />'
+            f'<rect x="16" y="0" width="32" height="2.5" rx="1.25" fill="{accent_col}" />'
+            f'<text x="18" y="25" font-family="{FONT_SANS}" font-size="14.5" font-weight="700">'
+            f'<tspan fill="{accent_col}" font-family="{FONT_MONO}" font-size="11.5">{_sanitize_xml(num)} </tspan>'
+            f'<tspan fill="{t["text"]}">{_sanitize_xml(title)}</tspan>'
+            f"</text>"
+            f'<text x="18" y="45" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="11">{_sanitize_xml(line1)}</text>'
+            f'<text x="18" y="60" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="11">{_sanitize_xml(line2)}</text>'
+            f'<text x="18" y="84" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{_sanitize_xml(metric)}</text>'
+            f'<text x="18" y="103" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="9.5">{_sanitize_xml(stack)}</text>'
+            f'<g transform="translate(274, 16)">{widget}</g>'
+            f"</g>"
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="{pid}-title {pid}-desc">
+  <title id="{pid}-title">Featured Engineering Systems</title>
+  <desc id="{pid}-desc">Assay, Sanjeevani AI, Predictive Fleet Management, and AI Email Assistant.</desc>
+  <style>
+    @keyframes cardIn {{
+      from {{ opacity: 0; transform: translateY(6px); }}
+      to {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @keyframes drawLine {{
+      from {{ stroke-dashoffset: 180; }}
       to {{ stroke-dashoffset: 0; }}
     }}
-    .hero-copy {{ animation: fadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .wave-draw {{ stroke-dasharray: 380; stroke-dashoffset: 380; animation: drawWave 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
+    @keyframes ecgSweep {{
+      from {{ stroke-dashoffset: 200; }}
+      to {{ stroke-dashoffset: 0; }}
+    }}
+    .card-in {{ animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .draw-curve {{ stroke-dasharray: 180; stroke-dashoffset: 180; animation: drawLine 1.4s ease-out forwards; }}
+    .ecg-trace {{ stroke-dasharray: 200; stroke-dashoffset: 200; animation: ecgSweep 2.8s linear infinite; }}
     @media (prefers-reduced-motion: reduce) {{
-      .hero-copy, .wave-draw {{ animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }}
+      .card-in, .draw-curve, .ecg-trace {{ animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }}
     }}
   </style>
 
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />
+  <text x="22" y="27" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.1">FEATURED SYSTEMS</text>
+  <text x="{w - 22}" y="27" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10">4 PRODUCTION &amp; RESEARCH BUILDS</text>
 
-  <g class="hero-copy">
-    <text x="34" y="39" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">{_sanitize_xml(HERO_EYEBROW)}</text>
-    <text x="34" y="78" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="30" font-weight="700" letter-spacing="-0.6">{_sanitize_xml(DISPLAY_NAME)}</text>
-    <text x="34" y="103" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="13.5" font-weight="400">{_sanitize_xml(HERO_ROLE)}</text>
-
-    <circle cx="39" cy="126.5" r="3.2" fill="none" stroke="{t["live"]}" stroke-width="1.2">
-      <animate attributeName="r" values="3.2;8.5;8.5" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0.7;0;0" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="39" cy="126.5" r="3" fill="{t["live"]}" />
-    <text x="51" y="130" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11">{_sanitize_xml(HERO_STATUS)}</text>
-  </g>
-
-  <g>
-    <line x1="568" y1="77" x2="866" y2="77" stroke="{t["border"]}" stroke-width="1" />
-    <path d="{wave_secondary}" fill="none" stroke="{t["subtle"]}" stroke-width="1" opacity="0.6" />
-    <path d="{wave_primary}" fill="none" stroke="{t["accent"]}" stroke-width="1.5" stroke-linecap="round" class="wave-draw" />
-
-    <circle cx="568" cy="77" r="2.6" fill="{t["bg"]}" stroke="{t["muted"]}" stroke-width="1.2" />
-    <circle cx="717" cy="77" r="2.6" fill="{t["bg"]}" stroke="{t["muted"]}" stroke-width="1.2" />
-    <circle cx="866" cy="77" r="2.6" fill="{t["bg"]}" stroke="{t["muted"]}" stroke-width="1.2" />
-
-    <circle r="6.5" fill="{t["accent"]}" opacity="0.2">
-      <animateMotion dur="5.2s" repeatCount="indefinite" path="{wave_primary}" />
-    </circle>
-    <circle r="2.8" fill="{t["accent"]}">
-      <animateMotion dur="5.2s" repeatCount="indefinite" path="{wave_primary}" />
-    </circle>
-  </g>
+  {"".join(card_markup)}
 </svg>
 '''
 
 
 def render_activity_svg(stats: ProfileStats, theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 900, 154
+    w, h = 900, 214
     pid = f"activity-{theme_name}"
 
     days = stats.daily_contributions_30d
@@ -482,80 +776,152 @@ def render_activity_svg(stats: ProfileStats, theme_name: str) -> str:
     commits_30d = sum(days)
     active_days_30d = sum(1 for c in days if c > 0)
 
-    if stats.merged_prs_total > 0:
-        oss_summary = (
-            f"{stats.merged_prs_total} merged · "
-            f"{stats.open_external_prs} open · "
-            f"{stats.external_repos_total} repos"
-        )
-    else:
-        oss_summary = (
-            f"{stats.open_external_prs} open · "
-            f"{stats.external_repos_total} repos · "
-            f"{stats.original_repos} original"
-        )
+    ring_r = 34.0
+    circ = 2.0 * math.pi * ring_r
+    fill_ratio = min(0.92, max(0.35, active_days_30d / 18.0))
+    dash_target = circ * (1.0 - fill_ratio)
 
-    chart_x = 356.0
-    chart_w = 510.0
-    baseline_y = 122.0
+    chart_x = 372.0
+    chart_w = 500.0
+    baseline_y = 120.0
     bar_count = len(days) or 30
     bar_gap = 5.0
     bar_w = (chart_w - bar_gap * (bar_count - 1)) / bar_count
 
     bars_svg: list[str] = []
+    spark_pts: list[tuple[float, float]] = []
     for idx, count in enumerate(days):
         bx = chart_x + idx * (bar_w + bar_gap)
+        cx_pt = bx + bar_w / 2.0
         if count <= 0 or max_c <= 0:
             bars_svg.append(
                 f'<rect x="{bx:.2f}" y="{baseline_y - 2:.2f}" width="{bar_w:.2f}" '
                 f'height="2.00" rx="1" fill="{t["track"]}" />'
             )
+            spark_pts.append((cx_pt, baseline_y - 2.0))
             continue
 
         ratio = count / max_c
-        bh = 6.0 + ratio * 60.0
+        bh = 6.0 + ratio * 58.0
         by = baseline_y - bh
         fill = t["live"] if ratio >= 0.6 else t["accent"]
         delay = idx * 0.015
+        spark_pts.append((cx_pt, by))
         bars_svg.append(
             f'<rect x="{bx:.2f}" y="{baseline_y:.2f}" width="{bar_w:.2f}" '
-            f'height="0" rx="2" fill="{fill}">'
+            f'height="0" rx="2" fill="{fill}" opacity="0.88">'
             f'<animate attributeName="height" from="0" to="{bh:.2f}" '
-            f'begin="{delay:.3f}s" dur="0.5s" fill="freeze" '
+            f'begin="{delay:.3f}s" dur="0.55s" fill="freeze" '
             f'calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1" />'
             f'<animate attributeName="y" from="{baseline_y:.2f}" to="{by:.2f}" '
-            f'begin="{delay:.3f}s" dur="0.5s" fill="freeze" '
+            f'begin="{delay:.3f}s" dur="0.55s" fill="freeze" '
             f'calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1" />'
             f"</rect>"
         )
 
+    poly_points = " ".join(f"{px:.1f},{py:.1f}" for px, py in spark_pts)
+    last_x, last_y = spark_pts[-1] if spark_pts else (872.0, baseline_y)
+
+    # Deduplicated upstream repo pills ordered by merged -> open -> closed
+    ordered_prs = (
+        stats.recent_merged_prs + stats.recent_open_prs + stats.recent_closed_prs
+    )
+    repo_badges: list[tuple[str, str]] = []
+    seen_badge_repos: set[str] = set()
+    for pr in ordered_prs:
+        if pr.repo in seen_badge_repos:
+            continue
+        seen_badge_repos.add(pr.repo)
+        state = "MERGED" if pr.merged else pr.state
+        repo_badges.append((pr.repo, state))
+
+    pills_svg: list[str] = []
+    px = 98.0
+    for repo_name, state in repo_badges:
+        short = repo_name.split("/", 1)[-1]
+        pw = max(68.0, len(short) * 6.4 + 28.0)
+        if px + pw > w - 26:
+            break
+        if state == "MERGED":
+            dot_col, bg_col, txt_col = t["live"], t["pill_live_bg"], t["live"]
+        elif state == "OPEN":
+            dot_col, bg_col, txt_col = t["accent"], t["pill_open_bg"], t["accent"]
+        else:
+            dot_col, bg_col, txt_col = t["muted"], t["pill_closed_bg"], t["muted"]
+
+        pulse = (
+            f'<circle cx="{px + 12:.1f}" cy="175" r="3" fill="none" stroke="{dot_col}" stroke-width="1">'
+            f'<animate attributeName="r" values="3;6.5;6.5" keyTimes="0;0.7;1" dur="2.2s" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="0.8;0;0" keyTimes="0;0.7;1" dur="2.2s" repeatCount="indefinite" />'
+            f"</circle>"
+            if state == "MERGED"
+            else ""
+        )
+        pills_svg.append(
+            f'<rect x="{px:.1f}" y="163" width="{pw:.1f}" height="24" rx="12" fill="{bg_col}" stroke="{dot_col}" stroke-width="0.7" />'
+            f"{pulse}"
+            f'<circle cx="{px + 12:.1f}" cy="175" r="2.8" fill="{dot_col}" />'
+            f'<text x="{px + 21:.1f}" y="178.5" fill="{txt_col}" font-family="{FONT_MONO}" font-size="10" font-weight="600">{_sanitize_xml(short)}</text>'
+        )
+        px += pw + 8.0
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="{pid}-title {pid}-desc">
-  <title id="{pid}-title">GitHub Activity for {_sanitize_xml(stats.username)}</title>
-  <desc id="{pid}-desc">{stats.commits_current_year} commits in {stats.year}, {stats.total_external_prs} external PRs, {commits_30d} contributions in the last 30 days.</desc>
+  <title id="{pid}-title">GitHub Activity &amp; Open-Source Velocity for {_sanitize_xml(stats.username)}</title>
+  <desc id="{pid}-desc">{stats.commits_current_year} commits in {stats.year}, {stats.merged_prs_total} merged and {stats.open_external_prs} open external PRs, {commits_30d} contributions in the last 30 days.</desc>
+  <style>
+    @keyframes sparkDraw {{
+      from {{ stroke-dashoffset: 800; }}
+      to {{ stroke-dashoffset: 0; }}
+    }}
+    .spark-line {{ stroke-dasharray: 800; stroke-dashoffset: 800; animation: sparkDraw 1.3s ease-out 0.35s forwards; }}
+    @media (prefers-reduced-motion: reduce) {{
+      .spark-line {{ animation: none; stroke-dashoffset: 0; }}
+    }}
+  </style>
 
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />
 
-  <text x="34" y="34" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.1">ACTIVITY</text>
+  <text x="28" y="32" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.1">ACTIVITY &amp; OSS</text>
 
-  <text x="34" y="73" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="26" font-weight="700" letter-spacing="-0.5">{_sanitize_xml(_format_number(stats.commits_current_year))}</text>
-  <text x="34" y="91" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="11.5">commits in {stats.year}</text>
+  <!-- Animated Velocity Ring -->
+  <circle cx="72" cy="92" r="{ring_r:.0f}" fill="none" stroke="{t["track"]}" stroke-width="6" />
+  <circle cx="72" cy="92" r="{ring_r:.0f}" fill="none" stroke="{t["accent"]}" stroke-width="6" stroke-linecap="round"
+          stroke-dasharray="{circ:.2f}" stroke-dashoffset="{circ:.2f}" transform="rotate(-90 72 92)">
+    <animate attributeName="stroke-dashoffset" from="{circ:.2f}" to="{dash_target:.2f}"
+             dur="1.1s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1" />
+  </circle>
+  <text x="72" y="94" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="18" font-weight="800">{_sanitize_xml(_format_number(stats.commits_current_year))}</text>
+  <text x="72" y="107" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="8.5">COMMITS</text>
 
-  <text x="176" y="73" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="26" font-weight="700" letter-spacing="-0.5">{_sanitize_xml(_format_number(stats.total_external_prs))}</text>
-  <text x="176" y="91" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="11.5">external PRs</text>
+  <!-- Key Metrics -->
+  <text x="128" y="72">
+    <tspan fill="{t["text"]}" font-family="{FONT_SANS}" font-size="23" font-weight="800">{_sanitize_xml(_format_number(stats.total_external_prs))}</tspan>
+    <tspan dx="6" dy="-1" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="12">external PRs</tspan>
+  </text>
+  <text x="128" y="95" fill="{t["live"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{stats.merged_prs_total} merged · {stats.open_external_prs} open</text>
+  <text x="128" y="116" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5">{stats.external_repos_total} upstream repos · {stats.original_repos} builds</text>
 
-  <text x="34" y="124" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5">{_sanitize_xml(oss_summary)}</text>
+  <line x1="348" y1="22" x2="348" y2="136" stroke="{t["border"]}" stroke-width="1" />
 
-  <line x1="330" y1="24" x2="330" y2="130" stroke="{t["border"]}" stroke-width="1" />
+  <!-- 30-Day Contribution Rhythm -->
+  <text x="372" y="32" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.1">30-DAY RHYTHM</text>
+  <text x="872" y="32" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5">{commits_30d} contributions · {active_days_30d} active days</text>
 
-  <text x="356" y="34" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.1">LAST 30 DAYS</text>
-  <text x="866" y="34" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5">{commits_30d} contributions · {active_days_30d} active days</text>
-
-  <line x1="356" y1="89" x2="866" y2="89" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="2 4" opacity="0.8" />
-  <line x1="356" y1="{baseline_y:.0f}" x2="866" y2="{baseline_y:.0f}" stroke="{t["border"]}" stroke-width="1" />
+  <line x1="372" y1="88" x2="872" y2="88" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="2 4" opacity="0.8" />
+  <line x1="372" y1="{baseline_y:.0f}" x2="872" y2="{baseline_y:.0f}" stroke="{t["border"]}" stroke-width="1" />
   {"".join(bars_svg)}
+  <polyline points="{poly_points}" fill="none" stroke="{t["secondary"]}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.7" class="spark-line" />
+  <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3" fill="{t["secondary"]}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
+  </circle>
 
-  <text x="356" y="139" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="9.5">30d ago</text>
-  <text x="866" y="139" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="9.5">today · synced {stats.updated_at.strftime("%Y-%m-%d")}</text>
+  <text x="372" y="136" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="9.5">30d ago</text>
+  <text x="872" y="136" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="9.5">today · synced {stats.updated_at.strftime("%Y-%m-%d")}</text>
+
+  <!-- Upstream Ecosystem Strip -->
+  <line x1="28" y1="150" x2="872" y2="150" stroke="{t["border"]}" stroke-width="1" />
+  <text x="28" y="178.5" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.9">UPSTREAM</text>
+  {"".join(pills_svg)}
 </svg>
 '''
 
@@ -615,11 +981,6 @@ def render_pr_markdown(stats: ProfileStats) -> str:
 def _normalize_for_diff(text: str) -> str:
     """Ignore only date stamps so unchanged metrics don't cause noisy commits."""
     text = re.sub(r"synced \d{4}-\d{2}-\d{2}", "synced YYYY-MM-DD", text)
-    text = re.sub(
-        r"synced \d{4}-\d{2}-\d{2} UTC",
-        "synced YYYY-MM-DD UTC",
-        text,
-    )
     return text
 
 
@@ -679,7 +1040,8 @@ def main() -> int:
     changed_files: list[str] = []
     for theme_name in ("dark", "light"):
         outputs = {
-            ASSETS_DIR / f"hero-{theme_name}.svg": render_hero_svg(theme_name),
+            ASSETS_DIR / f"hero-{theme_name}.svg": render_hero_svg(stats, theme_name),
+            ASSETS_DIR / f"projects-{theme_name}.svg": render_projects_svg(theme_name),
             ASSETS_DIR / f"activity-{theme_name}.svg": render_activity_svg(
                 stats, theme_name
             ),
