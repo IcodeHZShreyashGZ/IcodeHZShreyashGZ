@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="154" viewBox="0 0 900 154" role="img" aria-labelledby="hero-light-title hero-light-desc">
+  <title id="hero-light-title">Shreyash Chandra</title>
+  <desc id="hero-light-desc">AI systems, text-to-SQL, and predictive ML</desc>
+  <style>
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drawWave {
+      from { stroke-dashoffset: 380; }
+      to { stroke-dashoffset: 0; }
+    }
+    .hero-copy { animation: fadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .wave-draw { stroke-dasharray: 380; stroke-dashoffset: 380; animation: drawWave 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-copy, .wave-draw { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="899" height="153" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+
+  <g class="hero-copy">
+    <text x="34" y="39" fill="#656D76" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">COEP TECH &#x27;28 · PUNE, INDIA</text>
+    <text x="34" y="78" fill="#1F2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6">Shreyash Chandra</text>
+    <text x="34" y="103" fill="#656D76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400">AI systems, text-to-SQL, and predictive ML</text>
+
+    <circle cx="39" cy="126.5" r="3.2" fill="none" stroke="#1A7F37" stroke-width="1.2">
+      <animate attributeName="r" values="3.2;8.5;8.5" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.7;0;0" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="39" cy="126.5" r="3" fill="#1A7F37" />
+    <text x="51" y="130" fill="#656D76" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11">Blue Energy Motors &#x27;26 · Open to SWE &amp; ML internships</text>
+  </g>
+
+  <g>
+    <line x1="568" y1="77" x2="866" y2="77" stroke="#E5E7EB" stroke-width="1" />
+    <path d="M 568 77 C 618 42, 668 112, 717 77 C 766 42, 816 112, 866 77" fill="none" stroke="#D0D7DE" stroke-width="1" opacity="0.6" />
+    <path d="M 568 77 C 618 112, 668 42, 717 77 C 766 112, 816 42, 866 77" fill="none" stroke="#0969DA" stroke-width="1.5" stroke-linecap="round" class="wave-draw" />
+
+    <circle cx="568" cy="77" r="2.6" fill="#FFFFFF" stroke="#656D76" stroke-width="1.2" />
+    <circle cx="717" cy="77" r="2.6" fill="#FFFFFF" stroke="#656D76" stroke-width="1.2" />
+    <circle cx="866" cy="77" r="2.6" fill="#FFFFFF" stroke="#656D76" stroke-width="1.2" />
+
+    <circle r="6.5" fill="#0969DA" opacity="0.2">
+      <animateMotion dur="5.2s" repeatCount="indefinite" path="M 568 77 C 618 112, 668 42, 717 77 C 766 112, 816 42, 866 77" />
+    </circle>
+    <circle r="2.8" fill="#0969DA">
+      <animateMotion dur="5.2s" repeatCount="indefinite" path="M 568 77 C 618 112, 668 42, 717 77 C 766 112, 816 42, 866 77" />
+    </circle>
+  </g>
+</svg>
