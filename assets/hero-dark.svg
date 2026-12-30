@@ -1,82 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-labelledby="hero-dark-title hero-dark-desc">
-  <title id="hero-dark-title">Shreyash Chandra — AI Systems, Text-to-SQL &amp; Predictive ML</title>
-  <desc id="hero-dark-desc">Execution-guided LLM pipelines, fleet telematics ML, and open-source fixes.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="184" viewBox="0 0 640 184" role="img" aria-labelledby="hero-dark-title hero-dark-desc">
+  <title id="hero-dark-title">Shreyash Chandra — Terminal Profile</title>
+  <desc id="hero-dark-desc">$ whoami — Shreyash Chandra: 3rd-year CSE | AI/ML + DSA | open to SWE/AI-ML internships</desc>
   <style>
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -24; }
-    }
-    .hero-in { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .chip-in { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .flow-line { stroke-dasharray: 4 4; animation: dashFlow 1.4s linear infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .hero-in, .chip-in, .flow-line { animation: none; opacity: 1; transform: none; }
+      .clip-rect { width: 640px !important; }
+      .cursor-active { display: none; }
+      .cursor-static { opacity: 1 !important; }
     }
   </style>
   <defs>
-    <radialGradient id="hero-dark-glow-a" cx="10%" cy="20%" r="55%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="hero-dark-glow-b" cx="92%" cy="85%" r="50%">
-      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0" />
-    </radialGradient>
-    <clipPath id="hero-dark-clip">
-      <rect x="0.5" y="0.5" width="899" height="209" rx="12" />
+    <clipPath id="hero-dark-clip-cmd">
+      <rect class="clip-rect" x="26" y="50" width="0" height="28">
+        <animate attributeName="width" calcMode="discrete"
+          values="0.00;9.00;18.00;27.00;36.00;45.00;54.00;63.00;72.00"
+          keyTimes="0.0000;0.1250;0.2500;0.3750;0.5000;0.6250;0.7500;0.8750;1.0000"
+          begin="0.15s" dur="0.35s" fill="freeze" />
+      </rect>
+    </clipPath>
+    <clipPath id="hero-dark-clip-name">
+      <rect class="clip-rect" x="26" y="82" width="0" height="40">
+        <animate attributeName="width" calcMode="discrete"
+          values="0.00;15.60;31.20;46.80;62.40;78.00;93.60;109.20;124.80;140.40;156.00;171.60;187.20;202.80;218.40;234.00;249.60"
+          keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000"
+          begin="0.6s" dur="0.5s" fill="freeze" />
+      </rect>
+    </clipPath>
+    <clipPath id="hero-dark-clip-tag">
+      <rect class="clip-rect" x="26" y="124" width="0" height="28">
+        <animate attributeName="width" calcMode="discrete"
+          values="0.00;8.40;16.80;25.20;33.60;42.00;50.40;58.80;67.20;75.60;84.00;92.40;100.80;109.20;117.60;126.00;134.40;142.80;151.20;159.60;168.00;176.40;184.80;193.20;201.60;210.00;218.40;226.80;235.20;243.60;252.00;260.40;268.80;277.20;285.60;294.00;302.40;310.80;319.20;327.60;336.00;344.40;352.80;361.20;369.60;378.00;386.40;394.80;403.20;411.60;420.00;428.40;436.80;445.20;453.60;462.00;470.40;478.80;487.20"
+          keyTimes="0.0000;0.0172;0.0345;0.0517;0.0690;0.0862;0.1034;0.1207;0.1379;0.1552;0.1724;0.1897;0.2069;0.2241;0.2414;0.2586;0.2759;0.2931;0.3103;0.3276;0.3448;0.3621;0.3793;0.3966;0.4138;0.4310;0.4483;0.4655;0.4828;0.5000;0.5172;0.5345;0.5517;0.5690;0.5862;0.6034;0.6207;0.6379;0.6552;0.6724;0.6897;0.7069;0.7241;0.7414;0.7586;0.7759;0.7931;0.8103;0.8276;0.8448;0.8621;0.8793;0.8966;0.9138;0.9310;0.9483;0.9655;0.9828;1.0000"
+          begin="1.2s" dur="1.05s" fill="freeze" />
+      </rect>
     </clipPath>
   </defs>
 
-  <g clip-path="url(#hero-dark-clip)">
-    <rect x="0" y="0" width="900" height="210" fill="#0D1117" />
-    <rect x="0" y="0" width="900" height="210" fill="url(#hero-dark-glow-a)" />
-    <rect x="0" y="0" width="900" height="210" fill="url(#hero-dark-glow-b)" />
-    <g><line x1="520" y1="0" x2="520" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="548" y1="0" x2="548" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="576" y1="0" x2="576" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="604" y1="0" x2="604" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="632" y1="0" x2="632" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="660" y1="0" x2="660" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="688" y1="0" x2="688" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="716" y1="0" x2="716" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="744" y1="0" x2="744" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="772" y1="0" x2="772" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="800" y1="0" x2="800" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="828" y1="0" x2="828" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="856" y1="0" x2="856" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="884" y1="0" x2="884" y2="210" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="520" y1="28" x2="900" y2="28" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="520" y1="56" x2="900" y2="56" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="520" y1="84" x2="900" y2="84" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="520" y1="112" x2="900" y2="112" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="520" y1="140" x2="900" y2="140" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="520" y1="168" x2="900" y2="168" stroke="#21262D" stroke-width="0.75" opacity="0.55" /><line x1="520" y1="196" x2="900" y2="196" stroke="#21262D" stroke-width="0.75" opacity="0.55" /></g>
+  <rect x="0.5" y="0.5" width="639" height="183" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1" />
 
-    <g class="hero-in">
-      <text x="36" y="34" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">COEP TECH &#x27;28 · PUNE, INDIA</text>
+  <!-- Terminal title bar -->
+  <path d="M 1 10 Q 1 1 10 1 L 630 1 Q 639 1 639 10 L 639 34 L 1 34 Z" fill="#1C2128" />
+  <line x1="1" y1="34" x2="639" y2="34" stroke="#21262D" stroke-width="1" />
+  <circle cx="20" cy="17.5" r="5" fill="#FF5F56" />
+  <circle cx="36" cy="17.5" r="5" fill="#FFBD2E" />
+  <circle cx="52" cy="17.5" r="5" fill="#27C93F" />
+  <text x="320" y="21.5" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">IcodeHZShreyashGZ@github: ~</text>
 
-      <rect x="306" y="20" width="194" height="20" rx="10" fill="#11281B" stroke="#3FB950" stroke-width="0.8" />
-      <circle cx="319" cy="30" r="3" fill="none" stroke="#3FB950" stroke-width="1">
-        <animate attributeName="r" values="3;7;7" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.75;0;0" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="319" cy="30" r="2.8" fill="#3FB950" />
-      <text x="328" y="33.5" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.3">OPEN TO SWE &amp; ML INTERNSHIPS</text>
-
-      <text x="36" y="76" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.8">Shreyash Chandra</text>
-      <text x="36" y="105" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="600">AI Systems, Text-to-SQL &amp; Predictive ML</text>
-      <text x="36" y="128" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5">Execution-guided LLM pipelines, fleet telematics ML, and open-source fixes.</text>
-    </g>
-
-    <g transform="translate(36, 152)" class="chip-in" style="animation-delay: 0.15s"><rect x="0" y="0" width="144" height="34" rx="8" fill="#161B22" stroke="#21262D" stroke-width="1" /><rect x="0" y="7" width="2.5" height="20" rx="1.25" fill="#3FB950" /><text x="11" y="15" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">1,000+</text><text x="11" y="27.5" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5">Blue Energy · prod</text></g><g transform="translate(190, 152)" class="chip-in" style="animation-delay: 0.23s"><rect x="0" y="0" width="144" height="34" rx="8" fill="#161B22" stroke="#21262D" stroke-width="1" /><rect x="0" y="7" width="2.5" height="20" rx="1.25" fill="#38BDF8" /><text x="11" y="15" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">54.8% EX</text><text x="11" y="27.5" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5">BIRD Text-to-SQL</text></g><g transform="translate(344, 152)" class="chip-in" style="animation-delay: 0.31s"><rect x="0" y="0" width="148" height="34" rx="8" fill="#161B22" stroke="#21262D" stroke-width="1" /><rect x="0" y="7" width="2.5" height="20" rx="1.25" fill="#A78BFA" /><text x="11" y="15" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">10 repos</text><text x="11" y="27.5" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5">upstream OSS</text></g>
-
-    <!-- Right Execution Pipeline -->
-    <line x1="544" y1="49" x2="566" y2="49" stroke="#30363D" stroke-width="1.2" />
-    <line x1="544" y1="105" x2="566" y2="105" stroke="#30363D" stroke-width="1.2" />
-    <line x1="544" y1="161" x2="566" y2="161" stroke="#30363D" stroke-width="1.2" />
-    <path d="M 544 49 L 544 161" fill="none" stroke="#38BDF8" stroke-width="1.5" class="flow-line" />
-    <path d="M 842 105 C 874 105, 874 49, 842 49" fill="none" stroke="#A78BFA" stroke-width="1.4" class="flow-line" />
-
-    <g transform="translate(566, 28)"><rect x="0" y="0" width="276" height="42" rx="9" fill="#161B22" stroke="#30363D" stroke-width="1" /><circle cx="18" cy="21" r="4" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="4;10;10" keyTimes="0;0.55;1" begin="0s" dur="3.9s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.75;0;0" keyTimes="0;0.55;1" begin="0s" dur="3.9s" repeatCount="indefinite" /></circle><circle cx="18" cy="21" r="3.5" fill="#38BDF8" /><text x="32" y="17.5" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.5">01 · SCHEMA RAG</text><text x="32" y="32" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5">Hybrid table &amp; cell retrieval</text></g><g transform="translate(566, 84)"><rect x="0" y="0" width="276" height="42" rx="9" fill="#161B22" stroke="#30363D" stroke-width="1" /><circle cx="18" cy="21" r="4" fill="none" stroke="#A78BFA" stroke-width="1.2"><animate attributeName="r" values="4;10;10" keyTimes="0;0.55;1" begin="1.3s" dur="3.9s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.75;0;0" keyTimes="0;0.55;1" begin="1.3s" dur="3.9s" repeatCount="indefinite" /></circle><circle cx="18" cy="21" r="3.5" fill="#A78BFA" /><text x="32" y="17.5" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.5">02 · AGENT REPAIR</text><text x="32" y="32" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5">LangGraph execution loop</text></g><g transform="translate(566, 140)"><rect x="0" y="0" width="276" height="42" rx="9" fill="#161B22" stroke="#30363D" stroke-width="1" /><circle cx="18" cy="21" r="4" fill="none" stroke="#3FB950" stroke-width="1.2"><animate attributeName="r" values="4;10;10" keyTimes="0;0.55;1" begin="2.6s" dur="3.9s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.75;0;0" keyTimes="0;0.55;1" begin="2.6s" dur="3.9s" repeatCount="indefinite" /></circle><circle cx="18" cy="21" r="3.5" fill="#3FB950" /><text x="32" y="17.5" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.5">03 · AST GUARD</text><text x="32" y="32" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5">50/50 adversarial safety</text></g>
-
-    <circle r="6" fill="#38BDF8" opacity="0.22">
-      <animateMotion dur="3.9s" repeatCount="indefinite" path="M 544 49 L 544 161" />
-    </circle>
-    <circle r="2.8" fill="#38BDF8">
-      <animateMotion dur="3.9s" repeatCount="indefinite" path="M 544 49 L 544 161" />
-    </circle>
-
-    <circle r="5.5" fill="#A78BFA" opacity="0.22">
-      <animateMotion dur="2.6s" repeatCount="indefinite" path="M 842 105 C 874 105, 874 49, 842 49" />
-    </circle>
-    <circle r="2.5" fill="#A78BFA">
-      <animateMotion dur="2.6s" repeatCount="indefinite" path="M 842 105 C 874 105, 874 49, 842 49" />
-    </circle>
+  <!-- Line 1: $ whoami -->
+  <g clip-path="url(#hero-dark-clip-cmd)">
+    <text x="26" y="70" textLength="72.0" lengthAdjust="spacing" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600">
+      <tspan fill="#3FB950">$</tspan><tspan fill="#E6EDF3"> whoami</tspan>
+    </text>
   </g>
 
-  <rect x="0.5" y="0.5" width="899" height="209" rx="12" fill="none" stroke="#21262D" stroke-width="1" />
+  <!-- Line 2: Name -->
+  <g clip-path="url(#hero-dark-clip-name)">
+    <text x="26" y="110" textLength="249.6" lengthAdjust="spacing" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="700">Shreyash Chandra</text>
+  </g>
+
+  <!-- Line 3: Tagline -->
+  <g clip-path="url(#hero-dark-clip-tag)">
+    <text x="26" y="143" textLength="487.2" lengthAdjust="spacing" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="500">3rd-year CSE | AI/ML + DSA | open to SWE/AI-ML internships</text>
+  </g>
+
+  <!-- Typing cursor: moves across each line and stays blinking on the final frame -->
+  <rect class="cursor-active" x="26" y="55" width="8.5" height="17" rx="1" fill="#3FB950">
+    <animate attributeName="x" calcMode="discrete"
+      values="26.00;35.00;44.00;53.00;62.00;71.00;80.00;89.00;98.00"
+      keyTimes="0.0000;0.1250;0.2500;0.3750;0.5000;0.6250;0.7500;0.8750;1.0000"
+      begin="0.15s" dur="0.35s" fill="freeze" />
+    <animate attributeName="y" calcMode="discrete" values="88" begin="0.6s" dur="0.01s" fill="freeze" />
+    <animate attributeName="height" calcMode="discrete" values="26" begin="0.6s" dur="0.01s" fill="freeze" />
+    <animate attributeName="x" calcMode="discrete"
+      values="26.00;41.60;57.20;72.80;88.40;104.00;119.60;135.20;150.80;166.40;182.00;197.60;213.20;228.80;244.40;260.00;275.60"
+      keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000"
+      begin="0.6s" dur="0.5s" fill="freeze" />
+    <animate attributeName="y" calcMode="discrete" values="129" begin="1.2s" dur="0.01s" fill="freeze" />
+    <animate attributeName="height" calcMode="discrete" values="17" begin="1.2s" dur="0.01s" fill="freeze" />
+    <animate attributeName="x" calcMode="discrete"
+      values="26.00;34.40;42.80;51.20;59.60;68.00;76.40;84.80;93.20;101.60;110.00;118.40;126.80;135.20;143.60;152.00;160.40;168.80;177.20;185.60;194.00;202.40;210.80;219.20;227.60;236.00;244.40;252.80;261.20;269.60;278.00;286.40;294.80;303.20;311.60;320.00;328.40;336.80;345.20;353.60;362.00;370.40;378.80;387.20;395.60;404.00;412.40;420.80;429.20;437.60;446.00;454.40;462.80;471.20;479.60;488.00;496.40;504.80;513.20"
+      keyTimes="0.0000;0.0172;0.0345;0.0517;0.0690;0.0862;0.1034;0.1207;0.1379;0.1552;0.1724;0.1897;0.2069;0.2241;0.2414;0.2586;0.2759;0.2931;0.3103;0.3276;0.3448;0.3621;0.3793;0.3966;0.4138;0.4310;0.4483;0.4655;0.4828;0.5000;0.5172;0.5345;0.5517;0.5690;0.5862;0.6034;0.6207;0.6379;0.6552;0.6724;0.6897;0.7069;0.7241;0.7414;0.7586;0.7759;0.7931;0.8103;0.8276;0.8448;0.8621;0.8793;0.8966;0.9138;0.9310;0.9483;0.9655;0.9828;1.0000"
+      begin="1.2s" dur="1.05s" fill="freeze" />
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1"
+      begin="2.25s" dur="1.05s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Static fallback cursor for reduced-motion preference -->
+  <rect class="cursor-static" x="513.2" y="129" width="8.5" height="17" rx="1" fill="#3FB950" opacity="0" />
 </svg>
